@@ -1,0 +1,430 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #303133;
+  background-color: #f5f7fa;
+  overflow: hidden;
+}
+
+/* 设置app容器高度 */
+#app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* 应用容器 */
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 顶部导航栏 */
+.header {
+  height: 70px;
+  background-color: #2f5496;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* 主内容区 */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 甘特图容器 */
+.gantt-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* 甘特图头部 */
+.gantt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.view-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.view-controls .el-button {
+  padding: 6px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.view-controls .el-button.active {
+  background-color: #409eff;
+  color: white;
+  border-color: #409eff;
+}
+
+.view-controls .el-button:hover {
+  border-color: #409eff;
+  color: #409eff;
+}
+
+.view-controls .el-button.active:hover {
+  background-color: #66b1ff;
+  border-color: #66b1ff;
+  color: white;
+}
+
+/* 甘特图表格 */
+.gantt-table {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* 甘特图表格头部 */
+.gantt-table-header {
+  display: flex;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e5e6eb;
+  min-height: 40px;
+  overflow: hidden;
+}
+
+/* 父任务列头部 */
+.parent-task-header {
+  width: 120px;
+  padding: 10px;
+  border-right: 1px solid #e5e6eb;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fa;
+}
+
+/* 任务名称列头部 */
+.task-name-header {
+  width: 180px;
+  padding: 10px;
+  border-right: 1px solid #e5e6eb;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fa;
+}
+
+/* 时间轴头部 */
+.timeline-header {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  min-width: 1000px;
+}
+
+/* 时间轴单元格 */
+.timeline-header-cell {
+  min-width: 40px;
+  padding: 5px;
+  border-right: 1px solid #e5e6eb;
+  text-align: center;
+  font-size: 12px;
+  color: #606266;
+  background-color: #fafafa;
+  white-space: nowrap;
+}
+
+/* 甘特图表格主体 */
+.gantt-table-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 父任务列 */
+.parent-task-column {
+  width: 120px;
+  overflow-y: auto;
+  border-right: 1px solid #e5e6eb;
+}
+
+/* 父任务行 */
+.parent-task-row {
+  padding: 10px;
+  border-bottom: 1px solid #e5e6eb;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+.parent-task-row:hover {
+  background-color: #f5f7fa;
+}
+
+/* 父任务文本 */
+.parent-task {
+  font-size: 14px;
+  color: #606266;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  width: 100%;
+}
+
+/* 任务名称列 */
+.task-name-column {
+  width: 180px;
+  overflow-y: auto;
+  border-right: 1px solid #e5e6eb;
+}
+
+/* 任务名称行 */
+.task-name-row {
+  padding: 10px;
+  border-bottom: 1px solid #e5e6eb;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+.task-name-row:hover {
+  background-color: #f5f7fa;
+}
+
+/* 任务名称文本 */
+.task-name {
+  font-size: 14px;
+  color: #303133;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 甘特图区域 */
+.gantt-chart-area {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 甘特图行 */
+.gantt-chart-row {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  border-bottom: 1px solid #e5e6eb;
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+.gantt-chart-row:hover {
+  background-color: #f5f7fa;
+}
+
+/* 甘特图时间轴 */
+.gantt-chart-timeline {
+  display: flex;
+  min-width: 1000px;
+  height: 100%;
+  position: relative;
+}
+
+/* 甘特图背景网格 */
+.gantt-grid {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.gantt-grid-line {
+  width: 40px;
+  border-right: 1px dashed #e5e6eb;
+  flex-shrink: 0;
+}
+
+/* 甘特图任务条 */
+.gantt-task-bar {
+  position: absolute;
+  height: 24px;
+  background-color: #409eff;
+  border-radius: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.gantt-task-bar:hover {
+  background-color: #66b1ff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 添加任务按钮 */
+.add-task-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.add-task-button {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #409eff;
+  border-color: #409eff;
+  transition: all 0.3s ease;
+}
+
+.add-task-button:hover {
+  background-color: #66b1ff;
+  border-color: #66b1ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+}
+
+.add-task-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(64, 158, 255, 0.3);
+}
+
+/* 任务表单卡片样式 */
+.task-form-container {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.task-form-container:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 卡片标题样式 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* 任务列表卡片样式 */
+.task-list-card {
+  margin-top: 20px;
+}
+
+/* 任务管理区样式 */
+.task-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .gantt-container {
+    padding: 10px;
+  }
+  
+  .parent-task-header {
+    width: 100px;
+  }
+  
+  .parent-task-column {
+    width: 100px;
+  }
+  
+  .task-name-header {
+    width: 150px;
+  }
+  
+  .task-name-column {
+    width: 150px;
+  }
+  
+  .add-task-button {
+    height: 40px;
+    font-size: 14px;
+  }
+}
